@@ -1,4 +1,4 @@
-FROM hsldevcom/infodevops-docker-base-images:22-node-edge AS build
+FROM hsldevcom/infodevops-docker-base-images:24-node-edge AS build
 
 ENV NODE_OPTIONS=--openssl-legacy-provider
 
@@ -14,7 +14,7 @@ COPY public ./public
 COPY craco.config.js config-overrides.js ./
 RUN npm run build && npm prune --omit=dev
 
-FROM hsldevcom/infodevops-docker-base-images:22-node-edge AS production
+FROM hsldevcom/infodevops-docker-base-images:24-node-edge AS production
 
 ENV NODE_ENV=production NODE_OPTIONS=--openssl-legacy-provider
 WORKDIR /opt/transitlog
