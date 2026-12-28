@@ -69,7 +69,7 @@
     "react-timer-hook": "^1.1.10",
     "react-virtualized": "^9.21.2",
     "react-vis": "^1.11.7",
-    "serve": "^13.0.4",
+    "serve": "^14.2.8",
     "styled-components": "^4.4.1",
     "styled-react-modal": "^2.0.0",
     "use-debounce": "^3.3.0"
