@@ -107,6 +107,7 @@
   "journey.type.signoff": "Inte inloggad",
   "journey.type.journey": "Resa",
 
+  "journey.event.APC": "Passagerarräkning",
   "journey.event.ALL": "Alla händelser",
   "journey.event.DEP": "Lämnade hållplatsområdet",
   "journey.event.ARR": "Anländning till hållplatsområdet",
@@ -205,6 +206,7 @@
   "loc.DR": "Location is calculated using dead reckoning (used in tunnels and other locations without GPS signal).",
   "loc.N/A": "Location is unavailable.",
 
+  "apc.stop": "Hållplats",
   "apc.totalPassengersIn": "Påstigande resenärer",
   "apc.totalPassengersOut": "Avstigande resenär",
   "apc.bikesIn": "Cyklar påstigna",

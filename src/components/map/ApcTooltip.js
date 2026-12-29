@@ -1,4 +1,6 @@
-import React, {useRef} from "react";
+import React from "react";
+import moment from "moment-timezone";
+import {TIMEZONE} from "../../constants";
 import {Tooltip} from "react-leaflet";
 import {observer} from "mobx-react-lite";
 import styled from "styled-components";
@@ -30,6 +32,40 @@ const ApcPropertyValue = styled.span`
   color: ${(props) => (props.color ? props.color : "var(--blue)")};
 `;
 
+const StopValue = styled(ApcPropertyValue)`
+  max-width: 16rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+`;
+
+// React Leaflet mounts tooltip children on first open. Look up names only then.
+const ApcEventDetails = observer(({event, journey}) => {
+  const stopId = event.stopId || event.apcStopId;
+  const stop =
+    stopId &&
+    journey?.events?.find(({stop}) => stop?.stopId === stopId && stop.name)?.stop;
+  const timestamp = event.recordedAt
+    ? moment.tz(event.recordedAt, moment.ISO_8601, true, TIMEZONE)
+    : null;
+
+  return (
+    <>
+      {stopId && (
+        <ApcDataRow>
+          {text("apc.stop")}:
+          <StopValue>{stop ? `${stop.name} (${stopId})` : stopId}</StopValue>
+        </ApcDataRow>
+      )}
+      {timestamp?.isValid() && (
+        <ApcDataRow>
+          {text("general.time")}:
+          <ApcPropertyValue>{timestamp.format("HH:mm:ss")}</ApcPropertyValue>
+        </ApcDataRow>
+      )}
+    </>
+  );
+});
+
 const ApcTooltip = observer(
   ({
     journey = null,
@@ -39,15 +75,8 @@ const ApcTooltip = observer(
     direction = "left",
     offset = [-25, 0],
   }) => {
-    const prevEvent = useRef(null);
-    let usingEvent = event || prevEvent.current;
-
-    if (!usingEvent) {
+    if (!event) {
       return null;
-    }
-
-    if (event) {
-      prevEvent.current = event;
     }
 
     let vehicledLoadRatio = text(`apc.${event.vehicleLoadRatioText}`);
@@ -68,6 +97,7 @@ const ApcTooltip = observer(
           <ApcDataRow>
             <strong>{text(`journey.event.${event.type}`)}</strong>
           </ApcDataRow>
+          <ApcEventDetails event={event} journey={journey} />
           {(event.totalPassengersIn || event.totalPassengersIn === 0) && (
             <ApcDataRow>
               {text("apc.totalPassengersIn")}:{" "}

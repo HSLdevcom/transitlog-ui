@@ -107,6 +107,7 @@ export const journeyQuery = gql`
           recordedTime
           route
           stopId
+          apcStopId: stop
           start
           lat
           lng
