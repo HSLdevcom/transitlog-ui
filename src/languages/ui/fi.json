@@ -207,6 +207,7 @@
   "loc.DR": "Paikannus laskettu käyttäen dead reckoning (käytetään tunneleissa ja muissa paikoissa, joissa ei ole GPS-signaalia).",
   "loc.N/A": "Paikannus ei saatavilla",
 
+  "apc.stop": "Pysäkki",
   "apc.totalPassengersIn": "Matkustajat sisään",
   "apc.totalPassengersOut": "Matkustajat ulos",
   "apc.bikesIn": "Pyörät sisään",
